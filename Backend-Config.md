@@ -1,6 +1,6 @@
 Default config:
 
-```yaml
+```toml
 bind_address = "0.0.0.0:8081"
 log_level = 0
 
