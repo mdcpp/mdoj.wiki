@@ -18,17 +18,23 @@ Default config:
 
 ```toml
 bind_address = "0.0.0.0:8081"
-log_level = 0
+log_level = 2
+opentelemetry = true
 
 [database]
 path = "database/backend.sqlite"
 salt = "be sure to change it"
 
 [[judger]]
-uri = "http://127.0.0.1:8080"
+name = "mdoj-judger"
+type = "swarm"
 
 [grpc]
-trust_x_forwarded_for = false
-public_pem = "cert.pem"
-private_pem = "key.pem"
+trust_x_forwarded_for = true
+public_pem = "../cert/cert.pem"
+private_pem = "../cert/key.pem"
+
+[imgur]
+client_id = "fffffffffffffff"
+client_secret = "ffffffffffffffffffffffffffffffffffffffff"
 ```
