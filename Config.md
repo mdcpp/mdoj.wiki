@@ -18,6 +18,7 @@ salt = "be sure to change it"
 
 # example for manual judger
 # you must fill the uri(not domain name)
+# multiple manual judger with different plugin(language support) is allowed, backend is able to figure out which judger to send
 [[judger]]
 name = "http://127.0.0.1:8080"
 type = "static"
@@ -30,6 +31,7 @@ type = "docker"
 
 # example for judger behind loadbalanced
 # If there is multiple judger, and one judger is set to loadbalanced, all request will be sent to it
+# note that it require all judger behind loadbalancer to provide same plugin(language support)
 [[judger]]
 name = "http://127.0.0.1:8078"
 type = "loadbalanced"
@@ -38,7 +40,7 @@ type = "loadbalanced"
 # SSL identity for backend, just remove it if SSL is unnecessary
 public_pem = "cert.pem"
 private_pem = "key.pem"
-# list of submask to trust, trusted means "X-Forwarded-For" will be processed if request originate from submask on the list
+# list of submask to trust, trusted means "X-Forwarded-For" will be processed if request originate from submask on the list 
 # IP are used to mitigate DDoS.
 # remove it to use remote socket address
 trust_host = ["255.255.255.255/32"]
